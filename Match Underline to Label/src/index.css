@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f3f3f1;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  button {
+    border-radius: 9999px;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      opacity 150ms ease,
+      transform 150ms ease;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #71717a;
+    outline-offset: 2px;
+  }
+}
+
+.wire-grid {
+  background-image:
+    linear-gradient(to right, rgb(24 24 27 / 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(24 24 27 / 0.14) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.wire-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.28) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+::selection {
+  background: #18181b;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
